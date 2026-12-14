@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "prepared_at": "2026-11-19",
+  "row_count": 40,
+  "binary_labeled_count": 40,
+  "label_counts": {
+    "0": 20,
+    "1": 20,
+    "": 0
+  },
+  "rejected_count": 0,
+  "sources": [
+    {
+      "path": "E:\\PT\\PhishTrace\\evaluation\\data\\controlled_synthetic.csv",
+      "format": "csv",
+      "sha256": "31a0cee8cf3c4976d4554b9e1628789a86b6a1c2b72308d73162552c5e3786c1",
+      "source_name": "controlled-synthetic",
+      "collected_at": "2026-11-19",
+      "terms_reference": "local-fixture"
+    }
+  ],
+  "deduplication": "normalized URL exact; evaluation split groups by PSL registered domain (host fallback for reserved/unknown suffixes)",
+  "urlhaus_note": "URLhaus reports malware distribution, not phishing. Its records are unlabeled for the phishing-vs-benign task and excluded from binary evaluation.",
+  "rejections": []
+}

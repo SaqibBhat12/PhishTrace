@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Report archive · PhishTrace{% endblock %}
+{% block context_title %}Report archive{% endblock %}
+{% block content %}
+<section class="page-heading"><div class="eyebrow">GENERATED ARTIFACTS</div><h1>Report archive</h1><p class="lede">PDF reports are retained locally with a recorded SHA-256 digest. The download endpoint rechecks report bytes before delivery.</p></section>
+<section class="recent-section"><div class="section-title-row"><div><div class="eyebrow">REPORTS</div><h2>{{ reports|length }} stored report record{{ '' if reports|length == 1 else 's' }}</h2></div></div>
+{% set risk_classes = {'LOW RISK':'risk-low','SUSPICIOUS':'risk-suspicious','HIGH RISK':'risk-high','INCONCLUSIVE':'risk-inconclusive'} %}
+{% if reports %}<div class="case-table-wrap"><table class="data-table"><caption class="visually-hidden">PhishTrace PDF report archive</caption><thead><tr><th scope="col">Investigation / URL</th><th scope="col">Assessment</th><th scope="col">Generated</th><th scope="col">SHA-256</th><th scope="col">Action</th></tr></thead><tbody>
+{% for report in reports %}<tr><td><a class="case-link" href="{{ url_for('investigation', investigation_id=report.investigation_id) }}"><strong>{{ report.investigation_id }}</strong><span class="muted truncate">{{ report.original_url }}</span></a></td><td><span class="status-tag {{ risk_classes.get(report.risk_category, 'risk-inconclusive') }}">{{ report.risk_category or 'INCONCLUSIVE' }}</span><small class="muted block">{{ report.risk_score if report.risk_score is not none else '—' }} observed points</small></td><td class="mono date-cell">{{ report.generated_at }}</td><td><code class="hash-value">{{ report.sha256 }}</code></td><td><a class="button secondary compact-button" href="{{ url_for('download_report', investigation_id=report.investigation_id) }}">Verify &amp; download</a></td></tr>{% endfor %}
+</tbody></table></div><p class="fine-print">Showing at most 500 report records. A download may regenerate a missing or tampered artifact from the stored investigation record.</p>
+{% else %}<div class="empty-state"><div class="empty-symbol">PDF</div><h3>No reports available</h3><p>Each investigation attempts local PDF generation. Available artifacts and hashes appear here.</p><a class="button secondary" href="{{ url_for('history') }}">Open case history</a></div>{% endif %}
+</section>
+{% endblock %}

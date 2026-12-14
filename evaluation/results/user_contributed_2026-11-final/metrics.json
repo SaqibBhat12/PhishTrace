@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "experiment": "grouped URL-structure research baseline; not production verdict evaluation",
+  "data_path": "E:\\PT\\PhishTrace\\evaluation\\data\\user_contributed_2026-11\\prepared.csv",
+  "dataset_sha256": "3c3a7aabedadd139f261b2c2f411e595fbd6ab50a475ac4cc3b7604d51edab46",
+  "rows": 301272,
+  "split": {
+    "method": "StratifiedGroupKFold grouped by registered domain; train/validation/final test approximately 60/20/20",
+    "seed": 2026,
+    "train_count": 180763,
+    "validation_count": 60255,
+    "test_count": 60254,
+    "train_domains": 133603,
+    "validation_domains": 44534,
+    "test_domains": 44540,
+    "overlap": false
+  },
+  "feature_names": [
+    "url_length",
+    "host_length",
+    "path_length",
+    "query_count",
+    "subdomain_count",
+    "digit_count",
+    "dot_count",
+    "hyphen_count",
+    "https",
+    "ip_hostname",
+    "userinfo",
+    "percent_encoding",
+    "unicode_hostname",
+    "mixed_script_hostname",
+    "homoglyph_hostname",
+    "punycode_hostname",
+    "suspicious_term_count",
+    "nondefault_port",
+    "fragment_present"
+  ],
+  "model_parameters": {
+    "random_forest": {
+      "n_estimators": 100,
+      "max_depth": 16,
+      "min_samples_leaf": 2,
+      "class_weight": "balanced",
+      "n_jobs": 4
+    }
+  },
+  "rule_method": "existing registry weights, URL-structure rules only; threshold selected on validation; no weights altered",
+  "max_validation_false_positive_rate": 0.05,
+  "rule_threshold_status": "calibrated on validation",
+  "model_version": "phase3-url-baselines-1",
+  "validation_models": {
+    "random_forest": {
+      "threshold": 0.21803142125129696,
+      "metrics": {
+        "count": 60255,
+        "accuracy": 0.9691477885652643,
+        "precision": 0.9604958532368197,
+        "recall": 0.9846482004446314,
+        "f1": 0.9724220801376671,
+        "false_positive_rate": 0.04998331417553487,
+        "false_negative_rate": 0.015351799555368624,
+        "confusion_matrix": {
+          "tn": 25621,
+          "fp": 1348,
+          "fn": 511,
+          "tp": 32775
+        },
+        "roc_auc": 0.9935884719214259,
+        "pr_auc": 0.9962621394049206
+      }
+    }
+  },
+  "selected_model": "random_forest",
+  "final_test": {
+    "selected_model": {
+      "name": "random_forest",
+      "validation_threshold": 0.21803142125129696,
+      "metrics": {
+        "count": 60254,
+        "accuracy": 0.967852756663458,
+        "precision": 0.9617605467829367,
+        "recall": 0.980802163136548,
+        "f1": 0.9711880289755909,
+        "false_positive_rate": 0.04812933367940969,
+        "false_negative_rate": 0.019197836863452004,
+        "confusion_matrix": {
+          "tn": 25671,
+          "fp": 1298,
+          "fn": 639,
+          "tp": 32646
+        },
+        "roc_auc": 0.9927772724193269,
+        "pr_auc": 0.9956652352482509
+      }
+    },
+    "existing_rule_score": {
+      "weights_changed": false,
+      "validation_threshold": 0.03,
+      "validation_metrics": {
+        "count": 60255,
+        "accuracy": 0.5133018006804415,
+        "precision": 0.9862475442043221,
+        "recall": 0.12065132488133148,
+        "f1": 0.215000803040848,
+        "false_positive_rate": 0.0020764581556602024,
+        "false_negative_rate": 0.8793486751186685,
+        "confusion_matrix": {
+          "tn": 26913,
+          "fp": 56,
+          "fn": 29270,
+          "tp": 4016
+        },
+        "roc_auc": 0.5593067562888021,
+        "pr_auc": 0.6051126907953319
+      },
+      "metrics": {
+        "count": 60254,
+        "accuracy": 0.5880937365154181,
+        "precision": 0.9895905621096461,
+        "recall": 0.25705272645335736,
+        "f1": 0.4080990198182729,
+        "false_positive_rate": 0.0033371648930253252,
+        "false_negative_rate": 0.7429472735466426,
+        "confusion_matrix": {
+          "tn": 26879,
+          "fp": 90,
+          "fn": 24729,
+          "tp": 8556
+        },
+        "roc_auc": 0.6268170015642782,
+        "pr_auc": 0.6649661014065147
+      }
+    }
+  },
+  "per_category_test": {
+    "benign": {
+      "count": 26969,
+      "selected_model": {
+        "count": 26969,
+        "accuracy": 0.9519819051503579,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.04801809484964218,
+        "false_negative_rate": null,
+        "confusion_matrix": {
+          "tn": 25674,
+          "fp": 1295,
+          "fn": 0,
+          "tp": 0
+        },
+        "roc_auc": null,
+        "pr_auc": null
+      }
+    },
+    "confirmed_phishing": {
+      "count": 33285,
+      "selected_model": {
+        "count": 33285,
+        "accuracy": 0.980802163136548,
+        "precision": 1.0,
+        "recall": 0.980802163136548,
+        "f1": 0.9903080493242936,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.019197836863452004,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 0,
+          "fn": 639,
+          "tp": 32646
+        },
+        "roc_auc": null,
+        "pr_auc": null
+      }
+    }
+  },
+  "limitations": [
+    "URL-only features; no live network, browser, DNS, redirect, reputation, or evidence collection.",
+    "A test URL corpus is not representative of all campaigns; source and time coverage matter.",
+    "Synthetic fixture metrics must not be presented as generalizable performance."
+  ],
+  "saved_candidate_artifact": "candidate_model.joblib",
+  "model_card": {
+    "model_name": "random_forest",
+    "model_version": "phase3-url-baselines-1",
+    "artifact": "candidate_model.joblib",
+    "artifact_sha256": "767aac7360380ddc1afe939f5b129facae252f6e5dea9eb11e36fa15014f5c66",
+    "feature_names": [
+      "url_length",
+      "host_length",
+      "path_length",
+      "query_count",
+      "subdomain_count",
+      "digit_count",
+      "dot_count",
+      "hyphen_count",
+      "https",
+      "ip_hostname",
+      "userinfo",
+      "percent_encoding",
+      "unicode_hostname",
+      "mixed_script_hostname",
+      "homoglyph_hostname",
+      "punycode_hostname",
+      "suspicious_term_count",
+      "nondefault_port",
+      "fragment_present"
+    ],
+    "internal_positive_label": "1=phishing",
+    "validation_threshold": 0.21803142125129696,
+    "validation_metrics": {
+      "count": 60255,
+      "accuracy": 0.9691477885652643,
+      "precision": 0.9604958532368197,
+      "recall": 0.9846482004446314,
+      "f1": 0.9724220801376671,
+      "false_positive_rate": 0.04998331417553487,
+      "false_negative_rate": 0.015351799555368624,
+      "confusion_matrix": {
+        "tn": 25621,
+        "fp": 1348,
+        "fn": 511,
+        "tp": 32775
+      },
+      "roc_auc": 0.9935884719214259,
+      "pr_auc": 0.9962621394049206
+    },
+    "final_test_metrics": {
+      "count": 60254,
+      "accuracy": 0.967852756663458,
+      "precision": 0.9617605467829367,
+      "recall": 0.980802163136548,
+      "f1": 0.9711880289755909,
+      "false_positive_rate": 0.04812933367940969,
+      "false_negative_rate": 0.019197836863452004,
+      "confusion_matrix": {
+        "tn": 25671,
+        "fp": 1298,
+        "fn": 639,
+        "tp": 32646
+      },
+      "roc_auc": 0.9927772724193269,
+      "pr_auc": 0.9956652352482509
+    },
+    "fit_partitions": [
+      "train",
+      "validation"
+    ],
+    "final_test_used_for_fitting": false,
+    "dataset_sha256": "3c3a7aabedadd139f261b2c2f411e595fbd6ab50a475ac4cc3b7604d51edab46",
+    "deployment_status": "integrated as a separate local URL advisory; does not change evidence-based risk score or category",
+    "limitations": [
+      "URL-only feature model; no live page, DNS, redirect, reputation or evidence features.",
+      "Dataset-specific labels and temporal/source shift limit generalization.",
+      "Predicted class is not a calibrated probability; validate on future campaigns before using it to support operational decisions."
+    ]
+  },
+  "saved_candidate_artifact_holdout": {
+    "overall": {
+      "count": 60254,
+      "accuracy": 0.9707073389318551,
+      "precision": 0.9673506909435976,
+      "recall": 0.9800510740573832,
+      "f1": 0.9736594684137478,
+      "false_positive_rate": 0.04082465052467648,
+      "false_negative_rate": 0.019948925942616793,
+      "confusion_matrix": {
+        "tn": 25868,
+        "fp": 1101,
+        "fn": 664,
+        "tp": 32621
+      },
+      "roc_auc": 0.9928340314598962,
+      "pr_auc": 0.9956971043001335
+    },
+    "by_source": {
+      "PhishTank verified online export": {
+        "count": 14943,
+        "accuracy": 0.9801913939637288,
+        "precision": 1.0,
+        "recall": 0.9801913939637288,
+        "f1": 0.9899966204798919,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.019808606036271163,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 0,
+          "fn": 296,
+          "tp": 14647
+        },
+        "roc_auc": null,
+        "pr_auc": null
+      },
+      "UCI PhiUSIIL dataset 967": {
+        "count": 45311,
+        "accuracy": 0.9675796164286817,
+        "precision": 0.9422804718217562,
+        "recall": 0.9799367571693381,
+        "f1": 0.960739770692466,
+        "false_positive_rate": 0.04082465052467648,
+        "false_negative_rate": 0.020063242830661868,
+        "confusion_matrix": {
+          "tn": 25868,
+          "fp": 1101,
+          "fn": 368,
+          "tp": 17974
+        },
+        "roc_auc": 0.9931013266466638,
+        "pr_auc": 0.9936486802004315
+      }
+    },
+    "final_test_used_for_fitting": false,
+    "threshold_from_validation": 0.21803142125129696
+  },
+  "deployment_status": "integrated as a separate local URL advisory; does not change evidence-based risk score or category"
+}

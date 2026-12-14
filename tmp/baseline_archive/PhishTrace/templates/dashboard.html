@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Overview · PhishTrace{% endblock %}
+{% block context_title %}Overview{% endblock %}
+{% block content %}
+<section class="page-heading overview-heading">
+  <div><div class="eyebrow">OPERATIONS / OVERVIEW</div><h1>Investigation workspace</h1><p class="lede">A local view of recorded investigations, evidence and reports. Counts are queried from this instance’s SQLite store.</p></div>
+  <a class="button primary" href="{{ url_for('new_investigation') }}">＋ New investigation</a>
+</section>
+
+<section class="metric-grid" aria-label="Workspace totals">
+  <article class="metric-card"><span class="metric-label">Total investigations</span><strong>{{ dashboard.total }}</strong><span class="metric-note">All retained records</span></article>
+  <article class="metric-card"><span class="metric-label">Completed</span><strong>{{ dashboard.by_status.get('completed', 0) }}</strong><span class="metric-note">Collection finished within bounds</span></article>
+  <article class="metric-card metric-warn"><span class="metric-label">Partial or failed</span><strong>{{ dashboard.by_status.get('partial', 0) + dashboard.by_status.get('failed', 0) }}</strong><span class="metric-note">Review module status and limitations</span></article>
+  <article class="metric-card"><span class="metric-label">Evidence records</span><strong>{{ dashboard.evidence_total }}</strong><span class="metric-note">Structured stored observations</span></article>
+  <article class="metric-card"><span class="metric-label">PDF reports</span><strong>{{ dashboard.reports_total }}</strong><span class="metric-note">Generated report metadata</span></article>
+</section>
+
+<div class="overview-grid">
+  <section class="work-panel" aria-labelledby="distribution-title">
+    <div class="section-title-row"><div><div class="eyebrow">ASSESSMENT DISTRIBUTION</div><h2 id="distribution-title">Recorded outcomes</h2></div><a class="quiet-link" href="{{ url_for('history') }}">Open history →</a></div>
+    {% set outcome_rows = [('LOW RISK','LOW RISK','risk-low'), ('SUSPICIOUS','SUSPICIOUS','risk-suspicious'), ('HIGH RISK','HIGH RISK','risk-high'), ('INCONCLUSIVE','INCONCLUSIVE','risk-inconclusive')] %}
+    {% for label, key, cls in outcome_rows %}{% set amount = dashboard.by_category.get(key, 0) %}{% set pct = (amount * 100 / dashboard.total)|round|int if dashboard.total else 0 %}
+      <div class="distribution-row"><div class="distribution-label"><span class="status-tag {{ cls }}">{{ label }}</span><strong>{{ amount }}</strong></div><div class="bar-track" role="img" aria-label="{{ label }}: {{ amount }} investigations"><span class="bar-fill {{ cls }}" style="width: {{ pct }}%"></span></div></div>
+    {% endfor %}
+    {% if dashboard.total == 0 %}<p class="empty-inline">No assessments have been recorded yet. Start with an authorized URL or a controlled test fixture.</p>{% endif %}
+    <p class="fine-print">LOW RISK means no configured threshold was met in completed core observations; it is not a safety guarantee. Incomplete core inspection is INCONCLUSIVE.</p>
+  </section>
+
+  <section class="work-panel status-panel" aria-labelledby="collection-title">
+    <div class="section-title-row"><div><div class="eyebrow">COLLECTION STATE</div><h2 id="collection-title">Investigation status</h2></div></div>
+    {% set completed = dashboard.by_status.get('completed', 0) %}{% set partial = dashboard.by_status.get('partial', 0) %}{% set failed = dashboard.by_status.get('failed', 0) %}
+    <div class="status-summary"><div><span class="state-dot complete"></span><span>Completed</span><strong>{{ completed }}</strong></div><div><span class="state-dot partial"></span><span>Partial</span><strong>{{ partial }}</strong></div><div><span class="state-dot failed"></span><span>Failed</span><strong>{{ failed }}</strong></div></div>
+    <div class="method-note"><span class="note-label">Collection posture</span><p>Only public HTTP/HTTPS destinations are considered. Private/local targets are blocked; page scripts are not executed and forms are never submitted.</p><a class="quiet-link" href="{{ url_for('about') }}">Read the methodology →</a></div>
+  </section>
+</div>
+
+<section class="recent-section" aria-labelledby="recent-title">
+  <div class="section-title-row"><div><div class="eyebrow">LATEST CASES</div><h2 id="recent-title">Recent investigations</h2></div><a class="quiet-link" href="{{ url_for('history') }}">View all cases →</a></div>
+  {% set risk_classes = {'LOW RISK':'risk-low','SUSPICIOUS':'risk-suspicious','HIGH RISK':'risk-high','INCONCLUSIVE':'risk-inconclusive'} %}
+  {% if dashboard.recent %}
+    <div class="case-table-wrap"><table class="data-table"><caption class="visually-hidden">Recent PhishTrace investigations</caption><thead><tr><th scope="col">Case / URL</th><th scope="col">Outcome</th><th scope="col">Observed points</th><th scope="col">Collection</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead><tbody>
+    {% for inv in dashboard.recent %}<tr><td><a class="case-link" href="{{ url_for('investigation', investigation_id=inv.id) }}"><strong>{{ inv.id }}</strong><span class="muted truncate">{{ inv.original_url }}</span><small>{{ inv.created_at }}</small></a></td><td><span class="status-tag {{ risk_classes.get(inv.risk_category, 'risk-inconclusive') }}">{{ inv.risk_category or 'INCONCLUSIVE' }}</span></td><td class="mono">{{ inv.risk_score if inv.risk_score is not none else '—' }}<span class="muted"> / 100</span></td><td><span class="collection-tag {{ inv.status }}">{{ inv.status }}</span></td><td><a class="table-action" href="{{ url_for('investigation', investigation_id=inv.id) }}">Open case →</a></td></tr>{% endfor %}
+    </tbody></table></div>
+  {% else %}<div class="empty-state"><div class="empty-symbol">PT</div><h3>Workspace ready</h3><p>The archive is empty. Start a permitted investigation, or use the supplied controlled local test runner.</p><a class="button secondary" href="{{ url_for('new_investigation') }}">Open URL intake</a></div>{% endif %}
+</section>
+{% endblock %}

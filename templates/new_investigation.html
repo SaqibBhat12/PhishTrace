@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}New investigation · PhishTrace{% endblock %}
+{% block context_title %}New investigation{% endblock %}
+{% block content %}
+<section class="page-heading"><div class="eyebrow">CASE INTAKE</div><h1>Submit a URL for inspection</h1><p class="lede">Enter one absolute HTTP/HTTPS URL, or a hostname/path (PhishTrace will assume HTTPS). Only submit destinations you are authorized to inspect.</p></section>
+<div class="intake-layout">
+  <section class="work-panel intake-panel" aria-labelledby="url-label">
+    <div class="section-title-row"><div><div class="eyebrow">INPUT</div><h2 id="url-label">Target URL</h2></div><span class="subtle-tag">MAX 8,192 CHARACTERS</span></div>
+    <form id="investigate-form" class="intake-form" method="post" action="{{ url_for('investigate') }}">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+      <label for="url-input">URL or hostname</label>
+      <div class="intake-controls"><input id="url-input" name="url" type="text" placeholder="https://example.com/path" autocomplete="url" required maxlength="8192" aria-describedby="url-hint"><button type="submit" class="button primary">Start investigation <span aria-hidden="true">→</span></button></div>
+      <p id="url-hint" class="field-hint">Example: <code>https://example.com/</code>. This is a format example only; no request is made until you submit.</p>
+      <p id="submit-status" class="form-status" aria-live="polite"></p>
+    </form>
+  </section>
+  <aside class="work-panel intake-safety" aria-labelledby="collection-guardrails">
+    <div class="eyebrow">COLLECTION GUARDRAILS</div><h2 id="collection-guardrails">What this run does</h2>
+    <ul class="guardrail-list"><li>Parses URL structure, then validates DNS answers and blocks non-public, local, private or reserved destinations.</li><li>Uses bounded, pinned-IP HTTP(S) requests; redirect destinations are independently revalidated.</li><li>Collects DNS/TLS observations, redirect hops and static HTML fields when available.</li><li>Does not execute webpage JavaScript, submit forms, log in, or download page-linked files.</li><li>Stores results, evidence and reports in this local instance’s SQLite/report folders.</li></ul>
+    <div class="notice compact-notice"><strong>Processing is synchronous.</strong> Keep this page open while the bounded checks run. Technical failure or blocked access is reported as incomplete—not as low risk.</div>
+    <a class="quiet-link" href="{{ url_for('about') }}">Review methodology and limitations →</a>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+(function(){const form=document.getElementById('investigate-form');if(!form)return;form.addEventListener('submit',function(){const button=form.querySelector('button[type="submit"]');if(button){button.disabled=true;button.textContent='Analysis in progress…';}const status=document.getElementById('submit-status');if(status)status.textContent='Bounded collection is running synchronously. Avoid submitting a duplicate case.';});})();
+</script>{% endblock %}

@@ -1,0 +1,231 @@
+{
+  "created_at": "2026-11-20T16:30:40.379784+00:00",
+  "scenario": "Controlled 127.0.0.1 HTML fixture; one redirect; DNS/TLS mocked unavailable; browser external requests blocked.",
+  "runs_requested": 5,
+  "runs_completed": 5,
+  "hardware": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "logical_cpu_count": 12,
+    "physical_memory_gib": 15.36
+  },
+  "measurements": {
+    "end_to_end_wall_seconds": {
+      "runs": 5,
+      "average": 16.88035087999979,
+      "minimum": 15.18931209999937,
+      "maximum": 19.195776800000203
+    },
+    "investigation_post_to_case_seconds": {
+      "runs": 5,
+      "average": 3.2074274999999033,
+      "minimum": 2.4089383999998972,
+      "maximum": 6.086819600000126
+    },
+    "playwright_driver_start_seconds": {
+      "runs": 5,
+      "average": 0.3654952400002003,
+      "minimum": 0.3505745000002207,
+      "maximum": 0.3787415000006149
+    },
+    "chromium_launch_seconds": {
+      "runs": 5,
+      "average": 0.10265699999999925,
+      "minimum": 0.09445039999991423,
+      "maximum": 0.1107056000000739
+    },
+    "browser_cold_start_seconds": {
+      "runs": 5,
+      "average": 0.4681522400001995,
+      "minimum": 0.44502490000013495,
+      "maximum": 0.4894471000006888
+    },
+    "application_browser_inspection_seconds": {
+      "runs": 5,
+      "average": 1.2408000000000001,
+      "minimum": 1.187,
+      "maximum": 1.313
+    },
+    "pdf_generation_total_seconds": {
+      "runs": 5,
+      "average": 0.750878979999652,
+      "minimum": 0.6969143999986045,
+      "maximum": 0.8372899999994843
+    },
+    "database_case_read_average_seconds": {
+      "runs": 5,
+      "average": 0.01062318200007212,
+      "minimum": 0.009967260000030365,
+      "maximum": 0.011667000000215921
+    },
+    "peak_process_tree_rss_mib": {
+      "runs": 5,
+      "average": 1029.218,
+      "minimum": 1014.72,
+      "maximum": 1041.23
+    }
+  },
+  "individual_runs": [
+    {
+      "iteration": 1,
+      "scenario": "single controlled local fixture investigation (static and rendered requests); DNS/TLS replaced by offline stub",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "python": "3.11.9",
+      "logical_cpu_count": 12,
+      "physical_memory_gib": 15.36,
+      "playwright_driver_start_seconds": 0.3726964000006774,
+      "chromium_launch_seconds": 0.10183039999992616,
+      "browser_cold_start_seconds": 0.47452680000060354,
+      "investigation_post_to_case_seconds": 6.086819600000126,
+      "pdf_generation_calls_seconds": [
+        0.37869320000027074,
+        0.336794199999531
+      ],
+      "pdf_generation_total_seconds": 0.7154873999998017,
+      "browser_inspector_timings": {
+        "driver_start_seconds": 0.359,
+        "chromium_launch_seconds": 0.125,
+        "total_seconds": 1.234
+      },
+      "database_case_read_10_runs": {
+        "runs": 10,
+        "average_seconds": 0.010236020000138523,
+        "minimum_seconds": 0.008867499999723805,
+        "maximum_seconds": 0.019651300000077754
+      },
+      "peak_process_tree_rss_mib": 1014.72,
+      "end_to_end_wall_seconds": 19.195776800000203,
+      "baseline_comparison": "No comparable original-implementation benchmark was supplied."
+    },
+    {
+      "iteration": 2,
+      "scenario": "single controlled local fixture investigation (static and rendered requests); DNS/TLS replaced by offline stub",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "python": "3.11.9",
+      "logical_cpu_count": 12,
+      "physical_memory_gib": 15.36,
+      "playwright_driver_start_seconds": 0.3787415000006149,
+      "chromium_launch_seconds": 0.1107056000000739,
+      "browser_cold_start_seconds": 0.4894471000006888,
+      "investigation_post_to_case_seconds": 2.683979499999623,
+      "pdf_generation_calls_seconds": [
+        0.408059599999433,
+        0.4292304000000513
+      ],
+      "pdf_generation_total_seconds": 0.8372899999994843,
+      "browser_inspector_timings": {
+        "driver_start_seconds": 0.453,
+        "chromium_launch_seconds": 0.094,
+        "total_seconds": 1.313
+      },
+      "database_case_read_10_runs": {
+        "runs": 10,
+        "average_seconds": 0.009967260000030365,
+        "minimum_seconds": 0.008657300000777468,
+        "maximum_seconds": 0.0182358000001841
+      },
+      "peak_process_tree_rss_mib": 1026.57,
+      "end_to_end_wall_seconds": 16.716878399999587,
+      "baseline_comparison": "No comparable original-implementation benchmark was supplied."
+    },
+    {
+      "iteration": 3,
+      "scenario": "single controlled local fixture investigation (static and rendered requests); DNS/TLS replaced by offline stub",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "python": "3.11.9",
+      "logical_cpu_count": 12,
+      "physical_memory_gib": 15.36,
+      "playwright_driver_start_seconds": 0.363163899999563,
+      "chromium_launch_seconds": 0.09895119999964663,
+      "browser_cold_start_seconds": 0.46211509999920963,
+      "investigation_post_to_case_seconds": 2.4142814000006183,
+      "pdf_generation_calls_seconds": [
+        0.3487504999993689,
+        0.35268250000081025
+      ],
+      "pdf_generation_total_seconds": 0.7014330000001792,
+      "browser_inspector_timings": {
+        "driver_start_seconds": 0.36,
+        "chromium_launch_seconds": 0.125,
+        "total_seconds": 1.235
+      },
+      "database_case_read_10_runs": {
+        "runs": 10,
+        "average_seconds": 0.010092809999969176,
+        "minimum_seconds": 0.008917900000597001,
+        "maximum_seconds": 0.017383999999765365
+      },
+      "peak_process_tree_rss_mib": 1025.68,
+      "end_to_end_wall_seconds": 15.18931209999937,
+      "baseline_comparison": "No comparable original-implementation benchmark was supplied."
+    },
+    {
+      "iteration": 4,
+      "scenario": "single controlled local fixture investigation (static and rendered requests); DNS/TLS replaced by offline stub",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "python": "3.11.9",
+      "logical_cpu_count": 12,
+      "physical_memory_gib": 15.36,
+      "playwright_driver_start_seconds": 0.3505745000002207,
+      "chromium_launch_seconds": 0.09445039999991423,
+      "browser_cold_start_seconds": 0.44502490000013495,
+      "investigation_post_to_case_seconds": 2.443118599999252,
+      "pdf_generation_calls_seconds": [
+        0.33332160000009026,
+        0.46994850000010047
+      ],
+      "pdf_generation_total_seconds": 0.8032701000001907,
+      "browser_inspector_timings": {
+        "driver_start_seconds": 0.359,
+        "chromium_launch_seconds": 0.109,
+        "total_seconds": 1.187
+      },
+      "database_case_read_10_runs": {
+        "runs": 10,
+        "average_seconds": 0.011152820000006614,
+        "minimum_seconds": 0.008838700000524113,
+        "maximum_seconds": 0.019244000000071537
+      },
+      "peak_process_tree_rss_mib": 1037.89,
+      "end_to_end_wall_seconds": 17.66619300000002,
+      "baseline_comparison": "No comparable original-implementation benchmark was supplied."
+    },
+    {
+      "iteration": 5,
+      "scenario": "single controlled local fixture investigation (static and rendered requests); DNS/TLS replaced by offline stub",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "python": "3.11.9",
+      "logical_cpu_count": 12,
+      "physical_memory_gib": 15.36,
+      "playwright_driver_start_seconds": 0.3622998999999254,
+      "chromium_launch_seconds": 0.1073474000004353,
+      "browser_cold_start_seconds": 0.4696473000003607,
+      "investigation_post_to_case_seconds": 2.4089383999998972,
+      "pdf_generation_calls_seconds": [
+        0.34671829999933834,
+        0.35019609999926615
+      ],
+      "pdf_generation_total_seconds": 0.6969143999986045,
+      "browser_inspector_timings": {
+        "driver_start_seconds": 0.375,
+        "chromium_launch_seconds": 0.11,
+        "total_seconds": 1.235
+      },
+      "database_case_read_10_runs": {
+        "runs": 10,
+        "average_seconds": 0.011667000000215921,
+        "minimum_seconds": 0.00927990000036516,
+        "maximum_seconds": 0.02071410000007745
+      },
+      "peak_process_tree_rss_mib": 1041.23,
+      "end_to_end_wall_seconds": 15.633594099999755,
+      "baseline_comparison": "No comparable original-implementation benchmark was supplied."
+    }
+  ],
+  "comparison_to_original": "No comparable original-implementation benchmark exists in the supplied artifacts.",
+  "limitations": [
+    "Fixture timings do not represent public DNS, TLS, or remote-site network latency.",
+    "The process-tree RSS sample is a sampled peak during this harness; it is not an OS-enforced memory limit.",
+    "The E2E scenario is intentionally incomplete because DNS/TLS is stubbed, so it cannot qualify final verdict latency."
+  ]
+}

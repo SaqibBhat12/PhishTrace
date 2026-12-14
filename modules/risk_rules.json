@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "methodology": "Evidence-first additive rule points; zero-weight advisory rules are not calibrated findings. Edit metadata and weights only with documented validation.",
+  "rules": [
+    {
+      "rule_id": "url_userinfo",
+      "description": "User information is present in the URL",
+      "signal_family": "url_structure",
+      "severity": "medium",
+      "weight": 8,
+      "detection_condition": "has_userinfo",
+      "evidence_source": "url_analysis",
+      "explanation": "URL user-information can obscure the actual host. The value is recorded as a boolean; credentials are not copied into this indicator.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "User information is present in the URL",
+      "rule_group": "url_structure",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "ip_hostname",
+      "description": "The hostname is an IP address",
+      "signal_family": "url_structure",
+      "severity": "medium",
+      "weight": 12,
+      "detection_condition": "is_ip_address",
+      "evidence_source": "url_analysis",
+      "explanation": "IP-address hosts are less common for ordinary public sites but are not inherently malicious.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "The hostname is an IP address",
+      "rule_group": "url_structure",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "unusual_port",
+      "description": "A non-default destination port is specified",
+      "signal_family": "url_structure",
+      "severity": "low",
+      "weight": 0,
+      "detection_condition": "unusual_port",
+      "evidence_source": "url_analysis",
+      "explanation": "Non-default ports occur in legitimate services; this is an advisory observation with zero points until calibrated.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "A non-default destination port is specified",
+      "rule_group": "url_structure",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "many_subdomains",
+      "description": "The hostname has many subdomain labels",
+      "signal_family": "url_structure",
+      "severity": "low",
+      "weight": 6,
+      "detection_condition": "subdomain_count",
+      "evidence_source": "url_analysis",
+      "explanation": "A long hostname can be used deceptively, but subdomain count alone is weak evidence.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "The hostname has many subdomain labels",
+      "rule_group": "url_structure",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "long_url",
+      "description": "The URL is unusually long",
+      "signal_family": "url_structure",
+      "severity": "low",
+      "weight": 4,
+      "detection_condition": "url_length",
+      "evidence_source": "url_analysis",
+      "explanation": "Long URLs can be legitimate; length alone is not proof of phishing.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "The URL is unusually long",
+      "rule_group": "url_structure",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "percent_encoding",
+      "description": "Percent-encoded characters are present",
+      "signal_family": "url_structure",
+      "severity": "low",
+      "weight": 3,
+      "detection_condition": "contains_percent_encoding",
+      "evidence_source": "url_analysis",
+      "explanation": "Encoding is common in normal URLs and is a weak signal by itself.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "Percent-encoded characters are present",
+      "rule_group": "url_structure",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "unicode_hostname",
+      "description": "The submitted hostname contains Unicode",
+      "signal_family": "url_structure",
+      "severity": "medium",
+      "weight": 6,
+      "detection_condition": "unicode_hostname",
+      "evidence_source": "url_analysis",
+      "explanation": "Internationalized names can be legitimate; the hostname was normalized with IDNA.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "The submitted hostname contains Unicode",
+      "rule_group": "url_structure",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "punycode_hostname",
+      "description": "The normalized hostname contains a Punycode label",
+      "signal_family": "url_structure",
+      "severity": "low",
+      "weight": 6,
+      "detection_condition": "punycode_hostname",
+      "evidence_source": "url_analysis",
+      "explanation": "Punycode is common for internationalized domains; the label is recorded for analyst review.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "The normalized hostname contains a Punycode label",
+      "rule_group": "url_structure",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "mixed_script_hostname",
+      "description": "The hostname mixes Latin with another writing script",
+      "signal_family": "url_structure",
+      "severity": "medium",
+      "weight": 10,
+      "detection_condition": "mixed_script_hostname",
+      "evidence_source": "url_analysis",
+      "explanation": "Mixed scripts may imitate familiar names but can also be legitimate.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "The hostname mixes Latin with another writing script",
+      "rule_group": "url_structure",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "homoglyph_hostname",
+      "description": "The hostname contains a mapped visual confusable",
+      "signal_family": "url_structure",
+      "severity": "medium",
+      "weight": 12,
+      "detection_condition": "homoglyph_hostname",
+      "evidence_source": "url_analysis",
+      "explanation": "A basic confusable map matched a character; this does not identify an impersonated brand.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "The hostname contains a mapped visual confusable",
+      "rule_group": "url_structure",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "at_symbol",
+      "description": "An at-sign appears outside parsed user information",
+      "signal_family": "url_structure",
+      "severity": "low",
+      "weight": 3,
+      "detection_condition": "at_symbol",
+      "evidence_source": "url_analysis",
+      "explanation": "An at-sign outside user-information syntax can make a URL confusing.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "An at-sign appears outside parsed user information",
+      "rule_group": "url_structure",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "suspicious_terms",
+      "description": "Selected sensitive terms occur in the URL",
+      "signal_family": "url_structure",
+      "severity": "low",
+      "weight": 3,
+      "detection_condition": "suspicious_terms",
+      "evidence_source": "url_analysis",
+      "explanation": "Selected words such as login or verify are weak context clues and do not establish intent.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "Selected sensitive terms occur in the URL",
+      "rule_group": "url_structure",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "brand_in_subdomain",
+      "description": "A known brand term appears in a non-registrable host label",
+      "signal_family": "url_structure",
+      "severity": "low",
+      "weight": 0,
+      "detection_condition": "brand_in_subdomain",
+      "evidence_source": "url_analysis",
+      "explanation": "Brand terms in subdomains may be legitimate; this is an advisory observation with zero points until calibrated.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "A known brand term appears in a non-registrable host label",
+      "rule_group": "url_structure",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "password_field",
+      "description": "Password input fields were present",
+      "signal_family": "page_content",
+      "severity": "low",
+      "weight": 8,
+      "detection_condition": "password_field_count",
+      "evidence_source": "webpage_analysis",
+      "explanation": "Password fields are common on legitimate sites. A login form alone does not establish phishing.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "Password input fields were present",
+      "rule_group": "credential_forms",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "external_form_action",
+      "description": "A form submits to a different hostname",
+      "signal_family": "page_content",
+      "severity": "medium",
+      "weight": 25,
+      "detection_condition": "external_form_count; apply the contextual identity-provider exception only when all external form actions use HTTPS on an allowlisted registered domain and the page has login context with credential inputs",
+      "evidence_source": "webpage_analysis",
+      "explanation": "Cross-host form destinations warrant review. A narrow login-context exception avoids scoring HTTPS actions to known identity-provider registered domains when credential inputs are present; the form is still recorded as evidence and the exception does not establish legitimacy.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection",
+        "legitimate identity-provider login context"
+      ],
+      "rule_name": "A form submits to a different hostname",
+      "rule_group": "external_submission_destinations",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "external_script",
+      "description": "Script sources use a different hostname",
+      "signal_family": "page_content",
+      "severity": "low",
+      "weight": 4,
+      "detection_condition": "external_script_count",
+      "evidence_source": "webpage_analysis",
+      "explanation": "Third-party scripts are common. Their presence is recorded, not treated as proof of malicious behavior.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "Script sources use a different hostname",
+      "rule_group": "webpage_content",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "many_external_links",
+      "description": "Many hyperlinks point to different hostnames",
+      "signal_family": "page_content",
+      "severity": "low",
+      "weight": 3,
+      "detection_condition": "external_link_count",
+      "evidence_source": "webpage_analysis",
+      "explanation": "A high count of external links is weak context and may be normal page content.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "Many hyperlinks point to different hostnames",
+      "rule_group": "webpage_content",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "multiple_redirects",
+      "description": "Two or more followed HTTP redirects were observed",
+      "signal_family": "redirect_behavior",
+      "severity": "medium",
+      "weight": 8,
+      "detection_condition": "recorded redirect hop outcomes",
+      "evidence_source": "redirect_analysis",
+      "explanation": "Two or more followed HTTP redirects were observed.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "Two or more followed HTTP redirects were observed",
+      "rule_group": "redirect_behavior",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "redirect_loop",
+      "description": "A repeated destination or redirect loop was observed",
+      "signal_family": "redirect_behavior",
+      "severity": "high",
+      "weight": 20,
+      "detection_condition": "recorded redirect hop outcomes",
+      "evidence_source": "redirect_analysis",
+      "explanation": "A redirect loop/repeated destination was observed.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "A repeated destination or redirect loop was observed",
+      "rule_group": "redirect_behavior",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "registered_domain_change",
+      "description": "The redirect chain changed registered domains",
+      "signal_family": "redirect_behavior",
+      "severity": "medium",
+      "weight": 12,
+      "detection_condition": "recorded redirect hop outcomes",
+      "evidence_source": "redirect_analysis",
+      "explanation": "The final registered domain differs from the initial registered domain; this is a trace to review, not proof of maliciousness.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "incomplete collection"
+      ],
+      "rule_name": "The redirect chain changed registered domains",
+      "rule_group": "redirect_behavior",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "expired_tls_certificate",
+      "description": "TLS certificate was reported expired",
+      "signal_family": "dns_tls",
+      "severity": "info",
+      "weight": 0,
+      "detection_condition": "tls.verification_status == expired",
+      "evidence_source": "domain_analysis",
+      "explanation": "A collector-reported expired certificate is recorded for review; it is not by itself proof of phishing.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "unavailable source"
+      ],
+      "rule_name": "TLS certificate was reported expired",
+      "rule_group": "dns_tls",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "domain_reputation_match",
+      "description": "An enabled reputation source returned a positive match",
+      "signal_family": "reputation_threat_intelligence",
+      "severity": "info",
+      "weight": 0,
+      "detection_condition": "domain_intelligence.reputation[].malicious == true",
+      "evidence_source": "domain_intelligence",
+      "explanation": "Only a positive response from an explicitly enabled source qualifies; unavailable sources are not negative or positive findings.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "unavailable source"
+      ],
+      "rule_name": "An enabled reputation source returned a positive match",
+      "rule_group": "reputation_threat_intelligence",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "brand_impersonation_pattern",
+      "description": "Brand reference and page or domain signals indicate a possible mismatch",
+      "signal_family": "brand_impersonation",
+      "severity": "info",
+      "weight": 0,
+      "detection_condition": "brand_analysis.matches[].possible_impersonation_pattern == true",
+      "evidence_source": "brand_analysis",
+      "explanation": "A combined brand and destination mismatch is an analyst lead, not proof of impersonation.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "unavailable source"
+      ],
+      "rule_name": "Brand reference and page or domain signals indicate a possible mismatch",
+      "rule_group": "brand_impersonation",
+      "supporting_evidence_ids": []
+    },
+    {
+      "rule_id": "newly_registered_domain",
+      "description": "Registration source reports a recently created domain",
+      "signal_family": "domain_intelligence",
+      "severity": "info",
+      "weight": 0,
+      "detection_condition": "domain_intelligence.registration.created_days <= configured window",
+      "evidence_source": "domain_intelligence",
+      "explanation": "Registration age is contextual; only an observed registration date qualifies.",
+      "test_cases": [
+        "positive",
+        "negative",
+        "unavailable source"
+      ],
+      "rule_name": "Registration source reports a recently created domain",
+      "rule_group": "domain_intelligence",
+      "supporting_evidence_ids": []
+    }
+  ],
+  "signal_groups": {
+    "url_structure": "URL structure",
+    "domain_intelligence": "Domain intelligence",
+    "dns_tls": "DNS and TLS",
+    "redirect_behavior": "Redirect behavior",
+    "webpage_content": "Webpage content",
+    "credential_forms": "Credential forms",
+    "external_submission_destinations": "External submission destinations",
+    "brand_impersonation": "Brand impersonation",
+    "reputation_threat_intelligence": "Reputation and threat intelligence"
+  }
+}

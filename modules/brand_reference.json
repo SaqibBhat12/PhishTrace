@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "brands": [
+    {"name": "Amazon", "domains": ["amazon.com"]},
+    {"name": "Apple", "domains": ["apple.com"]},
+    {"name": "Bank of America", "domains": ["bankofamerica.com"]},
+    {"name": "Chase", "domains": ["chase.com"]},
+    {"name": "Facebook", "domains": ["facebook.com"]},
+    {"name": "Google", "domains": ["google.com"]},
+    {"name": "Instagram", "domains": ["instagram.com"]},
+    {"name": "Microsoft", "domains": ["microsoft.com"]},
+    {"name": "Netflix", "domains": ["netflix.com"]},
+    {"name": "PayPal", "domains": ["paypal.com"]}
+  ]
+}

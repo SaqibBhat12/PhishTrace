@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Investigation history · PhishTrace{% endblock %}
+{% block context_title %}Investigation history{% endblock %}
+{% block content %}
+<section class="page-heading"><div class="eyebrow">CASE ARCHIVE</div><h1>Investigation history</h1><p class="lede">Stored records from this local SQLite database. Older labels from pre-gating versions are displayed as INCONCLUSIVE and are not silently re-scored.</p></section>
+<section class="work-panel filter-panel" aria-label="Filter investigation history">
+  <form method="get" action="{{ url_for('history') }}" class="filter-form">
+    <div class="filter-field search-field"><label for="history-q">Search</label><input id="history-q" name="q" value="{{ query }}" placeholder="Case ID or URL"></div>
+    <div class="filter-field"><label for="history-status">Collection status</label><select id="history-status" name="status"><option value="">All statuses</option>{% for value in ['completed','partial','failed'] %}<option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ value|capitalize }}</option>{% endfor %}</select></div>
+    <div class="filter-field"><label for="history-risk">Assessment</label><select id="history-risk" name="risk"><option value="">All assessments</option>{% for value in ['LOW RISK','SUSPICIOUS','HIGH RISK','INCONCLUSIVE'] %}<option value="{{ value }}" {% if category == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></div>
+    <button type="submit" class="button secondary">Apply filters</button><a class="quiet-link clear-filter" href="{{ url_for('history') }}">Clear</a>
+  </form>
+</section>
+<section class="recent-section history-results" aria-label="Investigation records">
+  <div class="section-title-row"><div><div class="eyebrow">RESULTS</div><h2>{{ investigations|length }} record{{ '' if investigations|length == 1 else 's' }} in this view</h2></div><a class="button secondary compact-button" href="{{ url_for('new_investigation') }}">＋ New case</a></div>
+  {% set risk_classes = {'LOW RISK':'risk-low','SUSPICIOUS':'risk-suspicious','HIGH RISK':'risk-high','INCONCLUSIVE':'risk-inconclusive'} %}
+  {% if investigations %}<div class="case-table-wrap"><table class="data-table"><caption class="visually-hidden">PhishTrace investigation history</caption><thead><tr><th scope="col">Case / URL</th><th scope="col">Assessment</th><th scope="col">Observed points</th><th scope="col">Collection</th><th scope="col">Summary</th><th scope="col"><span class="visually-hidden">Action</span></th></tr></thead><tbody>
+  {% for inv in investigations %}<tr><td><a class="case-link" href="{{ url_for('investigation', investigation_id=inv.id) }}"><strong>{{ inv.id }}</strong><span class="muted truncate">{{ inv.original_url }}</span><small>{{ inv.created_at }}</small></a></td><td><span class="status-tag {{ risk_classes.get(inv.risk_category, 'risk-inconclusive') }}">{{ inv.risk_category or 'INCONCLUSIVE' }}</span>{% if inv.recorded_risk_category is defined and inv.recorded_risk_category %}<small class="legacy-note">Recorded label: {{ inv.recorded_risk_category }}</small>{% endif %}</td><td class="mono">{{ inv.risk_score if inv.risk_score is not none else '—' }} <span class="muted">/ 100</span></td><td><span class="collection-tag {{ inv.status }}">{{ inv.status }}</span></td><td class="summary-cell">{{ inv.summary or '—' }}</td><td><a class="table-action" href="{{ url_for('investigation', investigation_id=inv.id) }}">Open →</a></td></tr>{% endfor %}
+  </tbody></table></div><p class="fine-print">Showing at most 500 matching records. Use the filters to narrow the archive.</p>
+  {% else %}<div class="empty-state"><div class="empty-symbol">—</div><h3>No matching investigations</h3><p>Change or clear your filters, or create a new case.</p><a class="button secondary" href="{{ url_for('new_investigation') }}">Start an investigation</a></div>{% endif %}
+</section>
+{% endblock %}

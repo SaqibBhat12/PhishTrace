@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "experiment": "grouped URL-structure research baseline; not production verdict evaluation",
+  "data_path": "E:\\PT\\PhishTrace\\evaluation\\data\\controlled_synthetic_prepared.csv",
+  "dataset_sha256": "0825d9fc6c3058e3549755af1a65721a8b32aa7d83715b67f8de702efc85a0b1",
+  "rows": 40,
+  "split": {
+    "method": "StratifiedGroupKFold grouped by registered domain; train/validation/final test approximately 60/20/20",
+    "seed": 2026,
+    "train_count": 24,
+    "validation_count": 8,
+    "test_count": 8,
+    "train_domains": 24,
+    "validation_domains": 8,
+    "test_domains": 8,
+    "overlap": false
+  },
+  "feature_names": [
+    "url_length",
+    "host_length",
+    "path_length",
+    "query_count",
+    "subdomain_count",
+    "digit_count",
+    "dot_count",
+    "hyphen_count",
+    "https",
+    "ip_hostname",
+    "userinfo",
+    "percent_encoding",
+    "unicode_hostname",
+    "mixed_script_hostname",
+    "homoglyph_hostname",
+    "punycode_hostname",
+    "suspicious_term_count",
+    "nondefault_port",
+    "fragment_present"
+  ],
+  "rule_method": "existing registry weights, URL-structure rules only; threshold selected on validation; no weights altered",
+  "max_validation_false_positive_rate": 0.05,
+  "rule_threshold_status": "calibrated on validation",
+  "model_version": "phase3-url-baselines-1",
+  "validation_models": {
+    "logistic_regression": {
+      "threshold": 0.450422961006927,
+      "metrics": {
+        "count": 8,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "tp": 4
+        },
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      }
+    },
+    "random_forest": {
+      "threshold": 0.17152541123593762,
+      "metrics": {
+        "count": 8,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "tp": 4
+        },
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      }
+    },
+    "gradient_boosting": {
+      "threshold": 0.0033104507812649667,
+      "metrics": {
+        "count": 8,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "tp": 4
+        },
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      }
+    }
+  },
+  "selected_model": "logistic_regression",
+  "final_test": {
+    "selected_model": {
+      "name": "logistic_regression",
+      "validation_threshold": 0.450422961006927,
+      "metrics": {
+        "count": 8,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 4,
+          "fp": 0,
+          "fn": 0,
+          "tp": 4
+        },
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      }
+    },
+    "existing_rule_score": {
+      "weights_changed": false,
+      "validation_threshold": 0.030000000000000002,
+      "validation_metrics": {
+        "count": 8,
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0,
+        "confusion_matrix": {
+          "tn": 4,
+          "fp": 0,
+          "fn": 4,
+          "tp": 0
+        },
+        "roc_auc": 0.875,
+        "pr_auc": 0.8
+      },
+      "metrics": {
+        "count": 8,
+        "accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 1.0,
+        "confusion_matrix": {
+          "tn": 4,
+          "fp": 0,
+          "fn": 4,
+          "tp": 0
+        },
+        "roc_auc": 0.75,
+        "pr_auc": 0.6875
+      }
+    }
+  },
+  "per_category_test": {
+    "synthetic_benign_login": {
+      "count": 1,
+      "selected_model": {
+        "count": 1,
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "confusion_matrix": {
+          "tn": 1,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "roc_auc": null,
+        "pr_auc": null
+      }
+    },
+    "synthetic_benign_redirect": {
+      "count": 1,
+      "selected_model": {
+        "count": 1,
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "confusion_matrix": {
+          "tn": 1,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "roc_auc": null,
+        "pr_auc": null
+      }
+    },
+    "synthetic_benign_web": {
+      "count": 2,
+      "selected_model": {
+        "count": 2,
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": null,
+        "confusion_matrix": {
+          "tn": 2,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "roc_auc": null,
+        "pr_auc": null
+      }
+    },
+    "synthetic_credential_lure": {
+      "count": 2,
+      "selected_model": {
+        "count": 2,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "tp": 2
+        },
+        "roc_auc": null,
+        "pr_auc": null
+      }
+    },
+    "synthetic_homoglyph": {
+      "count": 1,
+      "selected_model": {
+        "count": 1,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "tp": 1
+        },
+        "roc_auc": null,
+        "pr_auc": null
+      }
+    },
+    "synthetic_redirect_heavy": {
+      "count": 1,
+      "selected_model": {
+        "count": 1,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": null,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "tp": 1
+        },
+        "roc_auc": null,
+        "pr_auc": null
+      }
+    }
+  },
+  "limitations": [
+    "URL-only features; no live network, browser, DNS, redirect, reputation, or evidence collection.",
+    "A test URL corpus is not representative of all campaigns; source and time coverage matter.",
+    "Synthetic fixture metrics must not be presented as generalizable performance."
+  ]
+}

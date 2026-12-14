@@ -1,0 +1,4 @@
+# Harmless reserved example domains for manual practice only.
+# Network inspection of these URLs requires public DNS/network access and may be unavailable.
+https://example.com/
+https://example.org/

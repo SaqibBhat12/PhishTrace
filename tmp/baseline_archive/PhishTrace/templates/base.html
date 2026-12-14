@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="PhishTrace local suspicious URL forensic analysis workbench">
+  <title>{% block title %}PhishTrace Workbench{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to workspace</a>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Primary navigation">
+    <a class="brand" href="{{ url_for('dashboard') }}" aria-label="PhishTrace overview">
+      <span class="brand-mark" aria-hidden="true">PT</span>
+      <span class="brand-copy"><strong>PHISHTRACE</strong><small>FORENSICS WORKBENCH</small></span>
+    </a>
+    <div class="sidebar-label">WORKSPACE</div>
+    <nav class="side-nav">
+      <a href="{{ url_for('dashboard') }}" class="nav-link {{ 'active' if request.endpoint == 'dashboard' else '' }}" {% if request.endpoint == 'dashboard' %}aria-current="page"{% endif %}><span class="nav-glyph">OV</span><span>Overview</span></a>
+      <a href="{{ url_for('new_investigation') }}" class="nav-link {{ 'active' if request.endpoint == 'new_investigation' else '' }}" {% if request.endpoint == 'new_investigation' %}aria-current="page"{% endif %}><span class="nav-glyph">＋</span><span>New investigation</span></a>
+      <a href="{{ url_for('history') }}" class="nav-link {{ 'active' if request.endpoint == 'history' else '' }}" {% if request.endpoint == 'history' %}aria-current="page"{% endif %}><span class="nav-glyph">HI</span><span>Investigation history</span></a>
+      <a href="{{ url_for('evidence_index') }}" class="nav-link {{ 'active' if request.endpoint == 'evidence_index' else '' }}" {% if request.endpoint == 'evidence_index' %}aria-current="page"{% endif %}><span class="nav-glyph">EV</span><span>Evidence</span></a>
+      <a href="{{ url_for('reports_index') }}" class="nav-link {{ 'active' if request.endpoint == 'reports_index' else '' }}" {% if request.endpoint == 'reports_index' %}aria-current="page"{% endif %}><span class="nav-glyph">RP</span><span>Reports</span></a>
+      <a href="{{ url_for('about') }}" class="nav-link {{ 'active' if request.endpoint == 'about' else '' }}" {% if request.endpoint == 'about' %}aria-current="page"{% endif %}><span class="nav-glyph">AB</span><span>About &amp; methodology</span></a>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-note"><span class="live-dot" aria-hidden="true"></span><div><strong>LOCAL INSTANCE</strong><small>Analysis runs on this host</small></div></div>
+    <div class="sidebar-build">PHISHTRACE · HEURISTIC REVIEW</div>
+  </aside>
+
+  <div class="workspace">
+    <header class="workspace-header">
+      <div class="workspace-context">
+        <div class="eyebrow">{% block context_label %}LOCAL FORENSICS WORKSPACE{% endblock %}</div>
+        <div class="context-title">{% block context_title %}PhishTrace{% endblock %}</div>
+      </div>
+      <details class="mobile-menu">
+        <summary aria-label="Open workspace navigation">Menu</summary>
+        <nav aria-label="Mobile primary navigation">
+          <a href="{{ url_for('dashboard') }}">Overview</a>
+          <a href="{{ url_for('new_investigation') }}">New investigation</a>
+          <a href="{{ url_for('history') }}">Investigation history</a>
+          <a href="{{ url_for('evidence_index') }}">Evidence</a>
+          <a href="{{ url_for('reports_index') }}">Reports</a>
+          <a href="{{ url_for('about') }}">About &amp; methodology</a>
+        </nav>
+      </details>
+      <a class="button primary header-action" href="{{ url_for('new_investigation') }}">New investigation <span aria-hidden="true">→</span></a>
+    </header>
+
+    <main id="main-content" class="main-content" tabindex="-1">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}<div class="flash-stack" aria-live="polite">{% for category, message in messages %}<div class="flash flash-{{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="workspace-footer"><span>PHISHTRACE · LOCAL FORENSIC ANALYSIS</span><span>Evidence is heuristic; unavailable is not safe.</span></footer>
+  </div>
+</div>
+{% block scripts %}{% endblock %}
+</body>
+</html>

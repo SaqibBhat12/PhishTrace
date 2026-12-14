@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "experiment_id": "phishtrace-url-structure-baselines-v1",
+  "seed": 2026,
+  "split": {
+    "strategy": "StratifiedGroupKFold",
+    "group": "Public Suffix List registered domain",
+    "partitions": "approximately 60% train, 20% validation, 20% untouched final test"
+  },
+  "threshold_calibration": {
+    "source_partition": "validation only",
+    "maximum_false_positive_rate": 0.05,
+    "objective": "maximize recall subject to the FPR bound, then prefer higher F1 and simpler model"
+  },
+  "rule_weights": "modules/risk_rules.json; unchanged by this experiment",
+  "models": ["LogisticRegression", "RandomForestClassifier", "GradientBoostingClassifier"],
+  "features": "evaluation/run_experiment.py::FEATURE_NAMES",
+  "production_score_claim": false,
+  "live_url_fetching": false
+}

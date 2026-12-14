@@ -1,0 +1,24 @@
+﻿# Research-paper compliance matrix
+
+Reference: supplied `PhishTrace_Paper.docx`, *PhishTrace: A Lightweight Forensic Analyzer for Suspicious URLs*. The paper's described six-stage workflow is treated as a functional target. Paper statements are not proof of implementation or current verification.
+
+| Research requirement | Final implementation | Test evidence | Status |
+|---|---|---|---|
+| 1. URL analysis: normalize URL, inspect structure, IDNA/Punycode, IP/userinfo, encoded content, subdomains and ports | `modules/url_analyzer.py`, `modules/registered_domain.py`; brand clues are advisory and confusable coverage is intentionally limited | `test_analysis.py` URL, IDNA/mixed-script, PSL tests; `test_risk_verdicts.py` IP and URL cases | Implemented; heuristics are partial by nature |
+| 2. Domain/DNS/TLS: collect DNS records, certificate details, validate public destination, record unavailable states | `modules/domain_analyzer.py`, `modules/safe_network.py`; RDAP and optional WHOIS adapters in `modules/domain_intelligence.py` | DNS/TLS failure/no-data tests; safe-network DNS/private/mixed-answer tests | Implemented; this run did not validate a real public DNS/TLS destination, and optional registration sources were not enabled |
+| 3. Redirect analysis: retain bounded hops, statuses, destination changes, loops and limits | `modules/redirect_analyzer.py`, `modules/safe_network.py` | redirect-loop, redirect-limit, private-destination and multi-hop rule tests | Implemented and mock/fixture tested; no public target was visited during final verification |
+| 4. Webpage analysis: inspect forms, credentials, external destinations and rendered behavior | Static parser in `modules/webpage_analyzer.py`; Playwright collector in `modules/browser_inspector.py` routes requests through safe fetcher, blocks submissions and gathers rendered DOM/screenshots | Full suite including browser fixtures passed; controlled E2E checked rendered page, forms/resources, screenshots, and no external browser requests | Implemented and locally fixture-tested; live destination behavior is not claimed |
+| 5. Evidence extraction/risk: timestamped evidence, statuses, evidence-backed unique rules, incomplete = inconclusive | `modules/evidence_manager.py`, `modules/risk_engine.py`, `modules/risk_rules.json`, app orchestration | Risk-verdict, evidence-reference, incomplete-inspection and deduplication tests passed | Implemented; weights are hand-set and not calibrated; scores are not probabilities |
+| 6. Correlation/reporting: evidence graph, chronological timeline, stored-data PDF and exports | `modules/graph_builder.py`, `modules/timeline_builder.py`, `modules/report_generator.py`, `database/db.py`; schema version 4 with additive migrations | Graph/timeline/hash/migration/PDF/export tests and current UI E2E passed; Poppler text-layout checks skipped | Implemented; PDF text layout still lacks Poppler-specific verification |
+| Explicit status for every collection stage and no safety verdict from missing evidence | `app.py`, risk engine, persistence and report generators | DNS failure, timeout, blocked target, unexpected collector failure, and incomplete domain tests | Implemented; unit/integration test coverage passed |
+| Commodity-hardware feasibility | bounded request/concurrency/time/byte settings and fresh browser contexts; no hard OS CPU/RSS cap | Five repeated loopback fixture runs on 12 logical CPUs / 15.36 GiB RAM; average E2E 16.88s and process-tree RSS 1,029 MiB | Sample measured; general hardware suitability and hard resource containment are not established |
+| Dataset-based effectiveness and model evaluation | URL-only Random Forest trained on the two supplied CSVs; shown as an optional advisory separate from evidence scoring | Domain-grouped train/validation/final-test split; final artifact tested on 60,254 held-out rows; metrics and source breakdown in `docs/ml-model-evaluation.md` and `evaluation/results/user_contributed_2026-11-final/` | Evaluated on supplied corpora; future/live-campaign effectiveness remains unverified |
+
+## Research claims that must remain qualified
+
+- The paper's one high-reputation case study is not a broad test set and does not establish detection accuracy.
+- Rendered-page inspection was tested only against controlled local fixtures; live page behavior was not tested as part of this verification.
+- WHOIS is optional and off by default. Reputation services are optional, off by default, and their absence is not a negative finding.
+- The SHA-256 records detect changes relative to local stored manifests; they do not establish legal chain of custody.
+- The reported model metrics describe the supplied, domain-grouped dataset holdout; they do not establish accuracy on current or future live campaigns. The URL advisory does not override an INCONCLUSIVE investigation.
+- Production security, complete browser sandboxing, and a safe-site guarantee are not claimed.
